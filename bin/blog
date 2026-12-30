@@ -1,0 +1,14 @@
+#!/bin/sh
+set -eu
+cd "$(dirname "$0")/.."
+if [ -x /opt/homebrew/opt/ruby@3.4/bin/ruby ]; then
+  export PATH="/opt/homebrew/opt/ruby@3.4/bin:$PATH"
+fi
+case "${1:-serve}" in
+  install)
+    bundle config set --local path vendor/bundle
+    exec bundle install ;;
+  serve) exec bundle exec jekyll serve --livereload ;;
+  build) exec bundle exec jekyll build ;;
+  *) echo "Usage: bin/blog [install|serve|build]" >&2; exit 1 ;;
+esac

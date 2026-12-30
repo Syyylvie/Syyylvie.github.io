@@ -1,0 +1,14 @@
+title: Carry's Blog
+lang: zh-CN
+timezone: Europe/Paris
+theme: minima
+plugins:
+  - jekyll-feed
+exclude:
+  - vendor
+  - bin
+  - Gemfile
+  - Gemfile.lock
+  - README.md
+url: "https://syyylvie.github.io"
+baseurl: ""
