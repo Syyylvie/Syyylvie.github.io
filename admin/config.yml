@@ -1,0 +1,31 @@
+backend:
+  name: github
+  repo: Syyylvie/Syyylvie.github.io
+  branch: main
+  base_url: https://carry-blog-auth.qiangb50.workers.dev
+  auth_endpoint: auth
+  auth_scope: public_repo
+locale: zh_Hans
+site_url: https://syyylvie.github.io
+display_url: https://syyylvie.github.io
+media_folder: assets/uploads
+public_folder: /assets/uploads
+slug:
+  encoding: unicode
+  clean_accents: true
+collections:
+  - name: posts
+    label: 文章
+    label_singular: 文章
+    folder: _posts
+    create: true
+    extension: md
+    format: frontmatter
+    slug: "{{year}}-{{month}}-{{day}}-{{slug}}"
+    fields:
+      - {name: layout, label: 布局, widget: hidden, default: post}
+      - {name: title, label: 标题, widget: string}
+      - {name: date, label: 发布日期, widget: datetime, date_format: YYYY-MM-DD, time_format: false, format: YYYY-MM-DD, required: false}
+      - {name: categories, label: 分类, widget: list, required: false}
+      - {name: tags, label: 标签, widget: list, required: false}
+      - {name: body, label: 正文, widget: markdown}
